@@ -43,7 +43,19 @@ drop.addEventListener('drop', (e) => {
 async function run(file) {
   clearUrls();
   result.hidden = true;
+
+  if (file.size > 50 * 1024 * 1024) {
+    setStatus('That file is over 50 MB. Pick a smaller one.', true);
+    return;
+  }
+
+  if (!file.type.startsWith('image/') && !isHeic(file)) {
+    setStatus('That file is not an image. Try a JPG, PNG, WebP or HEIC.', true);
+    return;
+  }
+
   setStatus('Working on it…');
+  await pause(16);
 
   try {
     const source = await decode(file);
@@ -104,7 +116,14 @@ async function decode(file) {
       throw new Error('The HEIC decoder did not load. Reload the page and try again.');
     }
     setStatus('Decoding HEIC…');
-    const converted = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
+    await pause(16);
+
+    let converted;
+    try {
+      converted = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
+    } catch (err) {
+      throw new Error('That HEIC file could not be converted. Export it as a JPG from your phone and try again.');
+    }
     const blob = Array.isArray(converted) ? converted[0] : converted;
     return createImageBitmap(blob, { imageOrientation: 'from-image' });
   }
@@ -159,8 +178,9 @@ async function compress(source, crop) {
 }
 
 function drawCrop(source, crop, scale) {
-  const width = Math.max(1, Math.round(crop.w * scale));
-  const height = Math.round(width / RATIO);
+  let height = Math.max(3, Math.round(crop.h * scale));
+  height -= height % 3;
+  const width = (height * 2) / 3;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -179,6 +199,10 @@ function toJpeg(canvas, quality) {
       else reject(new Error('The browser could not encode that image.'));
     }, 'image/jpeg', quality);
   });
+}
+
+function pause(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function setStatus(text, isError) {
