@@ -44,8 +44,21 @@ h1 {
   border-color: #1d1d1b;
 }
 
+.drop {
+  position: relative;
+}
+
 .drop input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.drop:focus-within {
+  border-color: #1d1d1b;
+  box-shadow: 0 0 0 3px rgba(29, 29, 27, 0.08);
 }
 
 .drop-title {
