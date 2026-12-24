@@ -52,14 +52,22 @@ async function run(file) {
     const crop = centreCrop(width, height);
     const out = await compress(source, crop);
 
-    const before = keepUrl(file);
+    const preview = await beforePreview(file, source, width, height);
     const after = keepUrl(out.blob);
 
-    beforeImg.src = before;
+    beforeImg.dataset.fallback = '';
+    beforeImg.onerror = async () => {
+      if (beforeImg.dataset.fallback === '1') return;
+      beforeImg.dataset.fallback = '1';
+      beforeImg.src = keepUrl(await renderPreview(source, width, height));
+      beforeDims.textContent = width + ' × ' + height + ' · converted for preview';
+    };
+
+    beforeImg.src = preview.url;
     afterImg.src = after;
     beforeSize.textContent = formatBytes(file.size);
     afterSize.textContent = formatBytes(out.blob.size);
-    beforeDims.textContent = width + ' × ' + height;
+    beforeDims.textContent = width + ' × ' + height + (preview.converted ? ' · converted for preview' : '');
     afterDims.textContent = out.width + ' × ' + out.height + ' · 4:6';
 
     download.href = after;
@@ -74,6 +82,20 @@ async function run(file) {
   } catch (err) {
     setStatus(err.message || 'Something went wrong with that file.', true);
   }
+}
+
+async function beforePreview(file, source, width, height) {
+  if (!isHeic(file)) return { url: keepUrl(file), converted: false };
+  return { url: keepUrl(await renderPreview(source, width, height)), converted: true };
+}
+
+async function renderPreview(source, width, height) {
+  const scale = Math.min(1, 1200 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  return toJpeg(canvas, 0.9);
 }
 
 async function decode(file) {

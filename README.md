@@ -10,6 +10,7 @@ Live: https://priyxansh.github.io/photo-crop-compress/
 - A centre crop is taken at 2:3, scaled so the long edge is at most 2400 px.
 - It is encoded to JPEG, stepping the quality down from 0.92 in 0.1 steps until the file is under 2 MB. If even the lowest quality is too big, the canvas is scaled down 20% and the loop runs again.
 - The download is the same blob shown in the preview, so what you see is what you get.
+- For HEIC files the Before panel shows the converted copy, because browsers can't render HEIC. It is labelled as converted.
 
 Everything runs in the browser. Nothing is uploaded anywhere.
 
