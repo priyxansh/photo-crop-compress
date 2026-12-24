@@ -1,0 +1,149 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 40px 20px 64px;
+  background: #f6f6f4;
+  color: #1d1d1b;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin: 0 0 28px;
+  color: #5d5d58;
+  max-width: 46em;
+}
+
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 44px 20px;
+  border: 1px dashed #c8c8c2;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.drop:hover,
+.drop.over {
+  border-color: #1d1d1b;
+}
+
+.drop input {
+  display: none;
+}
+
+.drop-title {
+  font-weight: 500;
+}
+
+.drop-hint {
+  color: #7a7a74;
+  font-size: 14px;
+}
+
+.status {
+  margin: 16px 0 0;
+  color: #5d5d58;
+  font-size: 14px;
+}
+
+.status.error {
+  color: #a3261c;
+}
+
+.result {
+  margin-top: 32px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+figure {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #e4e4df;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #f0f0ec;
+  border-radius: 6px;
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+figcaption span {
+  color: #7a7a74;
+}
+
+.dims {
+  margin: 4px 0 0;
+  color: #7a7a74;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #1d1d1b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.button:hover {
+  background: #35352f;
+}
+
+.note {
+  margin: 0;
+  color: #5d5d58;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  body { padding: 24px 14px 48px; }
+  .compare { grid-template-columns: 1fr; }
+  figure img { height: 220px; }
+}
